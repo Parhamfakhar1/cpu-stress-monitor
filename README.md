@@ -1,2 +1,66 @@
-# cpu-stress-monitor
-CPU stress testing and temperature monitoring tool using multi-threading and lm-sensors on Linux
+CPU Stress Test and Temperature Monitor
+این ابزار یک برنامه‌ی ساده به زبان C است که با استفاده از چندین ترد (thread) تمام هسته‌های پردازنده را تحت فشار (Load) قرار می‌دهد و در طول اجرا دمای پردازنده را از طریق ابزار sensors مانیتور می‌کند. این ابزار برای تست پایداری سیستم، بررسی عملکرد خنک‌کننده (Cooling) و ارزیابی رفتار CPU در شرایط بار کامل (Full Load) مناسب است.
+
+ویژگی‌ها
+شناسایی خودکار تعداد هسته‌های CPU
+
+استفاده از چندین ترد برای اعمال بار 100% روی تمام هسته‌ها
+
+خواندن دما از طریق دستور sensors و نمایش آن در طول تست
+
+قابلیت تعیین مدت زمان تست از طریق آرگومان ورودی
+
+کدنویسی ساده و قابل اجرا روی سیستم‌های لینوکس
+
+پیش‌نیازها
+سیستم‌عامل Linux
+
+کتابخانه pthread
+
+ابزار lm-sensors برای خواندن دما:
+
+bash
+Copy
+Edit
+sudo apt install lm-sensors
+sudo sensors-detect
+نحوه اجرا
+ابتدا کد را کامپایل کنید:
+
+bash
+Copy
+Edit
+gcc -o cpu_stress cpu_stress.c -lpthread
+اجرای پیش‌فرض (مدت زمان 30 ثانیه):
+
+bash
+Copy
+Edit
+./cpu_stress
+اجرای با مدت زمان دلخواه (مثلاً 60 ثانیه):
+
+bash
+Copy
+Edit
+./cpu_stress 60
+نمونه خروجی
+yaml
+Copy
+Edit
+CPU Stress Test and Monitor
+Duration: 30 seconds
+Detected CPU cores: 8
+
+=== Temperatures from sensors ===
+Core 0:        +75.0°C
+Core 1:        +74.0°C
+Core 2:        +73.0°C
+Core 3:        +76.0°C
+...
+نکات مهم
+این برنامه CPU را تحت فشار کامل قرار می‌دهد؛ قبل از اجرا مطمئن شوید که سیستم خنک‌کننده به خوبی کار می‌کند.
+
+پیشنهاد می‌شود فقط روی سیستم‌هایی که مشکلی از نظر حرارت و خنک‌کنندگی ندارند استفاده شود.
+
+برای توقف زودتر از موعد می‌توانید با Ctrl + C برنامه را متوقف کنید.
+
